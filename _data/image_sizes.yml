@@ -1,4 +1,10 @@
 # 자동 생성 파일 — 사진의 가로·세로 픽셀 크기. GitHub Action(scripts/fill_image_sizes.py)이 채웁니다. 직접 고치지 마세요.
+"/images/10_Kim_Flowers in Vase_2026.jpg":
+  w: 3011
+  h: 4773
+"/images/IMG_9589.jpeg":
+  w: 3324
+  h: 2931
 "/images/bonghwangmun.jpg":
   w: 1600
   h: 1257
@@ -8,9 +14,6 @@
 "/images/hero-bonghwangmun.jpg":
   w: 2000
   h: 1571
-"/images/hwabyeongdo.jpg":
-  w: 1445
-  h: 2000
 "/images/morando.jpg":
   w: 984
   h: 2200
@@ -41,9 +44,6 @@
 "/images/sagyehwa-four.jpg":
   w: 2000
   h: 1114
-"/images/sipjangsaeng-wreath.jpg":
-  w: 1800
-  h: 1800
 "/images/yeonip-study.jpg":
   w: 1559
   h: 1600
