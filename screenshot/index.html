@@ -69,7 +69,7 @@ html,body{margin:0;background:#35150e}
 <script>
 /* 비밀번호로 열쇠를 풀고, 그 열쇠로 책장과 사진을 푼다. 비밀번호는 이 기기 밖으로 나가지 않는다. */
 (()=>{
-const LOCK={"rounds":1000000,"salt":"fjrqlKdShgq/hncR1hUIixkBtRxbx+vmD7qzM8MQCvw=","iv":"FhyL9xe8H2lqg1+A","key":"/7I/M2llf1ltwFGGGp5yKZPRDtrY4G8RIaznA5uvRuxjD8uI91qEpVEbpMrDXjwA"},VER='031dfa1fb3cd',KEEP='chaekjang';
+const LOCK={"rounds":1000000,"salt":"fjrqlKdShgq/hncR1hUIixkBtRxbx+vmD7qzM8MQCvw=","iv":"FhyL9xe8H2lqg1+A","key":"/7I/M2llf1ltwFGGGp5yKZPRDtrY4G8RIaznA5uvRuxjD8uI91qEpVEbpMrDXjwA"},VER='8b549e350893',KEEP='chaekjang';
 const $=s=>document.querySelector(s),box=$('#lock'),er=$('#er'),go=$('#go'),pw=$('#p');
 if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){location.replace('https:'+location.href.slice(5));return}
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),utf=s=>new TextEncoder().encode(s);
