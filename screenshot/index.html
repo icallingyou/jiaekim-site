@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5a281d">
+<title>스크린샷 책가도</title>
+<link rel="icon" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<!--
+  비밀번호로 잠근 책장입니다.
+  이 폴더의 .bin 파일은 모두 암호로 잠겨 있어 비밀번호 없이는 글도 사진도 읽을 수 없습니다.
+  책 내용이나 비밀번호를 바꾸는 일은 Claude에게 맡겨 주세요. 이 폴더의 파일은 직접 고치지 않습니다.
+-->
+<style id="lockcss">
+html,body{margin:0;background:#35150e}
+#lock{position:fixed;inset:0;z-index:99;perspective:2200px;word-break:keep-all;font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;color:#221a17}
+#lock *{box-sizing:border-box}
+#lock .door{position:absolute;top:0;bottom:0;width:50%;display:grid;grid-template-rows:1fr 2.5fr 1fr;gap:clamp(12px,2.4vmin,22px);padding:clamp(14px,3.2vmin,32px);background:#5a281d;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1.15s cubic-bezier(.55,.02,.25,1)}
+#lock .l{left:0;border-right:2px solid #35150e}#lock .r{right:0;transform-origin:100% 50%;border-left:1px solid #8b4a36}
+#lock .door i{background:#4a2118;border:3px solid;border-color:#35150e #8b4a36 #8b4a36 #35150e}
+#lock .hold{position:absolute;inset:0;overflow:auto;display:grid;grid-template:1fr auto auto auto 1fr/minmax(0,1fr);justify-items:center;gap:18px;padding:6px 20px;transition:opacity .25s}#lock .hold::before,#lock .hold::after{content:""}
+#lock .brass{width:clamp(84px,17vmin,132px);height:auto;display:block}
+#lock .bar{transition:transform .3s}
+#lock form{width:min(372px,100%);background:#fffdf6;padding:30px 30px 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;box-shadow:inset 0 0 0 6px #fffdf6,inset 0 0 0 7.5px #221a17,0 18px 44px #0007;border-radius:2px}
+#lock h1{margin:0;font:700 28px/1.25 "Gowun Batang","Nanum Myeongjo",serif}
+#lock p{margin:0}#lock form>p{color:#5b4f49}
+#lock .u{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#lock .pw{display:flex;margin-top:4px}
+#lock label{font-weight:500}
+#lock .pw input{flex:1;width:0;min-width:0;min-height:48px;padding:10px 12px;font:16px/1.4 "IBM Plex Sans KR",system-ui,sans-serif;color:#221a17;background:#fff;border:1.5px solid #6a5d57;border-right:0;border-radius:4px 0 0 4px;appearance:none}
+#lock button{font:500 16px/1 "IBM Plex Sans KR",system-ui,sans-serif;min-height:48px;padding:0 16px;border:1.5px solid #6a5d57;background:none;color:#221a17;cursor:pointer;border-radius:4px}
+#lock .pw button{flex:none;border-radius:0 4px 4px 0}
+#lock [type=submit]{background:#bf2f1c;border-color:#bf2f1c;color:#fffaf4}#lock [type=submit]:disabled{background:#8d4a3d;border-color:#8d4a3d;cursor:default}
+#lock .ck{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;cursor:pointer}#lock .ck input{width:22px;height:22px;margin:0;flex:none;accent-color:#bf2f1c}
+#lock #er{color:#a3200f;font-weight:500}#lock #er:empty{display:none}
+#lock a{color:#fffaf4;display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px}
+#lock :focus-visible{outline:3px solid #e2a83b;outline-offset:2px}
+#lock.auto form,#lock.auto .hold>a{visibility:hidden}
+#lock.go{pointer-events:none;background:none}#lock.go .hold{opacity:0}#lock.go .bar{transform:translateX(34px)}
+#lock.go .l{transform:rotateY(-104deg)}#lock.go .r{transform:rotateY(104deg)}
+@media(max-height:560px){#lock .brass{display:none}}
+@media(prefers-reduced-motion:reduce){#lock *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lock">
+<div class="door l" aria-hidden="true"><i></i><i></i><i></i></div><div class="door r" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="hold">
+<svg class="brass" viewBox="0 0 160 132" aria-hidden="true"><path d="M80 4a62 62 0 0 0 0 124z" fill="#e2a83b"/><path d="M80 4a62 62 0 0 1 0 124z" fill="#cf9730"/><path d="M80 13a53 53 0 0 0 0 106M80 13a53 53 0 0 1 0 106" fill="none" stroke="#9a6a18" stroke-width="2.4"/><path d="M80 4v124" stroke="#5a3a0c" stroke-width="2"/><g fill="#f3cf86"><circle cx="56" cy="34" r="4"/><circle cx="104" cy="34" r="4"/><circle cx="56" cy="98" r="4"/><circle cx="104" cy="98" r="4"/></g><path d="M52 52v22M108 52v22" stroke="#7b5211" stroke-width="7"/><g class="bar"><path d="M34 60h92v14H34z" fill="#3b2a24"/><path d="M34 60h92v5H34z" fill="#6b5148"/><path d="M28 56h20v22H28z" fill="#2b1d18"/><path d="M112 56h20v22h-20z" fill="#2b1d18"/></g></svg>
+<form id="f">
+<h1>스크린샷 책가도</h1>
+<p>비밀번호를 넣으면 책장이 열립니다.</p>
+<input class="u" type="text" name="username" value="screenshot" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+<div><label for="p">비밀번호</label><div class="pw"><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="er"><button type="button" id="see" aria-pressed="false">보기</button></div></div>
+<label class="ck"><input type="checkbox" id="keep">이 기기에서는 계속 열어 두기</label>
+<p id="er" role="alert"></p>
+<button type="submit" id="go">열기</button>
+</form>
+<a href="/">jiaekim.com 첫 화면으로</a>
+</main>
+</div>
+<noscript><p style="position:fixed;inset:auto 0 0;z-index:100;margin:0;padding:14px;background:#fffdf6;text-align:center">이 책장을 열려면 브라우저에서 자바스크립트를 켜야 합니다.</p></noscript>
+<script>
+/* 비밀번호로 열쇠를 풀고, 그 열쇠로 책장과 사진을 푼다. 비밀번호는 이 기기 밖으로 나가지 않는다. */
+(()=>{
+const LOCK={"rounds":1000000,"salt":"V+h6z09LKM/3OAGgxGFPF7xGoz9aPG0V2J6jdv43BRQ=","iv":"nwa+seDmWI/MylU3","key":"PnmVSIZZExjzoPfDFv9vP7uXQTKEKhF4xXonOLWX+RbmjNc6ekNn30eUceTSqqH7"},VER='6fb36d0e4769',KEEP='chaekjang';
+const $=s=>document.querySelector(s),box=$('#lock'),er=$('#er'),go=$('#go'),pw=$('#p');
+if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){location.replace('https:'+location.href.slice(5));return}
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),utf=s=>new TextEncoder().encode(s);
+const same=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-_.]+/g,'');   // 띄어쓰기, 줄표, 대문자는 가리지 않는다
+const mem={get(){for(const s of['sessionStorage','localStorage'])try{const v=globalThis[s].getItem(KEEP);if(v)return v}catch{}return''},
+ set(v,keep){try{sessionStorage.setItem(KEEP,v)}catch{}if(keep)try{localStorage.setItem(KEEP,v)}catch{}},
+ clear(){for(const s of['sessionStorage','localStorage'])try{globalThis[s].removeItem(KEEP)}catch{}}};
+
+async function unlock(text){
+ const base=await crypto.subtle.importKey('raw',utf(same(text)),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(LOCK.salt),iterations:LOCK.rounds},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(LOCK.iv)},k,bytes(LOCK.key)))}
+
+async function open(raw){
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const get=async(name,q='')=>{const r=await fetch(name+q);if(!r.ok)throw Object.assign(new Error('fetch '+r.status),{net:true});const b=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:utf(name)},key,b.subarray(12))};
+ const z=await get('shelf.bin','?v='+VER);
+ const S=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+ const urls=new Map(),raws=u=>get(S.files[u]);
+ const ENV={data:S.data,has:u=>Object.hasOwn(S.files,u),bytes:raws,
+  pic(u){if(!urls.has(u)){const p=raws(u).then(b=>URL.createObjectURL(new Blob([b],{type:/\.png$/.test(u)?'image/png':'image/jpeg'})));p.catch(()=>urls.delete(u));urls.set(u,p)}return urls.get(u)},
+  lock(){mem.clear();history.replaceState(null,'',location.pathname);location.reload()}};
+ const st=document.createElement('style'),t=document.createElement('template');st.textContent=S.css;t.innerHTML=S.html;
+ $('.hold').style.opacity=0;
+ setTimeout(()=>{document.head.append(st);document.body.prepend(t.content);new Function('ENV',S.js)(ENV);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{box.classList.add('go');$('meta[name=theme-color]')?.remove();
+   setTimeout(()=>{box.remove();$('#lockcss')?.remove()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1200)}))},180)}
+
+const say=x=>{er.textContent=x;go.disabled=false;go.textContent='열기'},LOST='책장을 불러오지 못했습니다. 연결을 확인하고 다시 눌러 주세요.';
+if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)er.textContent='이 브라우저에서는 책장을 열 수 없습니다. 브라우저를 새 버전으로 바꾼 뒤 다시 열어 주세요.';
+$('#see').onclick=e=>{const on=pw.type==='password';pw.type=on?'text':'password';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'가리기':'보기';pw.focus()};
+$('#f').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();if(go.disabled)return;er.textContent='';go.disabled=true;go.textContent='여는 중입니다';
+ let raw;try{raw=await unlock(pw.value)}catch{say('비밀번호가 맞지 않습니다. 다시 확인해 주세요.');pw.focus();pw.select();return}
+ try{await open(raw);mem.set(btoa(String.fromCharCode(...raw)),$('#keep').checked)}catch(x){console.error(x);say(LOST)}});
+
+const was=mem.get();
+if(was){box.classList.add('auto');open(bytes(was)).catch(x=>{x?.net||x instanceof TypeError?say(LOST):mem.clear();box.classList.remove('auto')})}
+})();
+</script>
+</body>
+</html>
